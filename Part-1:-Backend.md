@@ -6,7 +6,7 @@ This tutorial answers the question, _"How do I integrate Vue.js with Django?"_ S
 Now that you are familiar with both Django and Vue.js, we can begin. For this tutorial we will be building a responsive web application for managing inventory. Django will be used for the backend while Vue.js will be used as the frontend which will be making REST calls to the backend.
 
 ## Tutorial requirements
-You should have some Python experience and know basic Unix bash commands (Sorry windows guys:)). However, this tutorial can easily adapted to a windows machine as long as you are familiar with the windows command line.
+You should have some Python experience and know basic Unix bash commands (Sorry windows guys:)). However, this tutorial can easily adapted to a windows machine as long as you are familiar with the windows command line. We will be using `djanog` as well as `djangorestframework` which will aid with the REST  calls.
 
 ## virtualenv
 It’s common practice to use a [virtualenv](http://www.virtualenv.org/en/latest/) (virtual environment) for your Python projects in order to create self-contained development environments (also called “sandboxes”). The goal of virtualenv is to prevent different versions of libraries/packages from messing with each other.
@@ -49,7 +49,10 @@ $ python
 '1.11'
 >>>
 ```
-
+Also install **djangorestframework** with:
+```
+$ pip install djangorestframework
+```
 ## Project setup
 #### Setup Django project
 ```
@@ -98,3 +101,30 @@ Quit the server with CONTROL-C.
 ```
 Point your browser at http://127.0.0.1:8000 and you should see the Django “It worked!” page.
 Back in your terminal, kill the server by pressing CONTROL-C.
+
+## Set up your Django app
+Now let's create our app with:
+```
+$ python manage.py startapp myapp
+```
+Your project structure should now look like this:
+```
+├── db.sqlite3
+├── manage.py
+├── myapp
+│   ├── admin.py
+│   ├── apps.py
+│   ├── __init__.py
+│   ├── migrations
+│   │   └── __init__.py
+│   ├── models.py
+│   ├── tests.py
+│   └── views.py
+└── my_django_vue
+    ├── __init__.py
+    ├── settings.py
+    ├── urls.py
+    └── wsgi.py
+
+```
+Now that we've create our app 
