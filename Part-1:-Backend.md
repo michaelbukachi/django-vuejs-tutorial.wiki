@@ -127,4 +127,4 @@ Your project structure should now look like this:
     └── wsgi.py
 
 ```
-Now that we've create our app 
+Now that we've created our app, let's proceed to create our models. Open up `models.py` in the myapp directory with your favourite text editor.
