@@ -18,7 +18,7 @@ Follow the prompts, entering the appropriate values. This will create a 'package
 
 To add the dependencies, run:
 ```
-npm install --save-dev axios bootstrap-sass gulp jquery node-sass sass-loader vue webpack babel-core babel-plugin-transform-runtime babel-preset-es2015 babel-preset-stage-0 babel-runtime css-loader style-loader vue-loader vue-html-loader vue-hot-reload-api
+npm install --save-dev axios bootstrap-sass jquery node-sass sass-loader vue webpack babel-core babel-plugin-transform-runtime babel-preset-es2015 babel-preset-stage-0 babel-runtime css-loader style-loader vue-loader vue-html-loader vue-hot-reload-api
 ```
 This will create a `node_modules` folder in the root of Django project. You can also check the `package.json` and you should see something close to this:
 ```
@@ -28,8 +28,6 @@ This will create a `node_modules` folder in the root of Django project. You can 
   "description": "An app to integrate Django and Vue.js",
   "private": true,
   "scripts": {
-    "prod": "gulp --production",
-    "dev": "gulp watch",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [
@@ -43,7 +41,6 @@ This will create a `node_modules` folder in the root of Django project. You can 
   "devDependencies": {
     "axios": "^0.16.2",
     "bootstrap-sass": "^3.3.7",
-    "gulp": "^3.9.1",
     "jquery": "^3.1.0",
     "lodash": "^4.16.2",
     "node-sass": "^4.5.3",
