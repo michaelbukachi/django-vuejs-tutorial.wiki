@@ -348,4 +348,9 @@ And point your browser http://127.0.0.1:8000 and you should see “This is just 
 
 If you see this message, you have successfully integrated **Django** with **Vue.js**. This is just a simple demo. You can do a lot more and make complex web applications.
 
+**Note** The webpack configurations should not be used in a production environment. Checkout out this [site](http://moduscreate.com/optimizing-react-es6-webpack-production-build/) in order to configure your webpack for production.
+
 Feel free to raise any issues or ask questions if you need further elaboration. 
+
+## References
+http://owaislone.org/blog/webpack-plus-reactjs-and-django/
