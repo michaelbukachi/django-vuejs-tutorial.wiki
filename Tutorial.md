@@ -103,6 +103,7 @@ urlpatterns = [
     url(r'^$', TemplateView.as_view(template_name='index.html'), name='index'),
 ]
 ```
+## Vue.js setup
 Now we'll initialize our JavaScript dependencies. Run this in the root of your Django project:
 ```
 npm init
@@ -154,4 +155,131 @@ This will create a `node_modules` folder in the root of Django project. You can 
   }
 }
 
+```
+Now create the folders `assets/js/components`. If you running a unix based OS, you can do so by running:
+```
+mkdir -p assets/js/componets
+```
+In the `js` folder, create a new JavaScript file called `index.js` and paste the following snippet:
+```
+window.$ = window.jQuery = require('jquery');
+require('bootstrap-sass');
+import Vue from 'vue';
+
+import Demo from "./components/Demo.vue";
+
+const app = new Vue({
+    el: '#app',
+    components: {
+        Demo
+    }
+});
+```
+`window.$ = window.jQuery = require('jquery');` will make the `jQuery` library available to our code.
+
+`require('bootstrap-sass');` loads bootstrap.
+
+`import Vue from 'vue';` loads the **Vue.js** library.
+
+```
+
+import Demo from "./components/Demo.vue";
+
+const app = new Vue({
+    el: '#app',
+    components: {
+        Demo
+    }
+});
+```
+Loads a Vue component (which are yet to create) and integrates into our application.
+
+Now create a file called `Demo.vue` in the `components directory. Past the following in that file:
+```
+<template>
+    <div>
+        <p>This is just a demo.</p>
+    </div>
+</template>
+
+<script>
+</script>
+
+<style>
+</style>
+```
+If you have worked with Vue.js before, you should be familiar with above syntax. We basically creating a Vue component which we loaded earlier in the `index.js`
+
+## Integration
+Now we need to integrate the Vue.js app with Django. Go to the `settings.py` and add `'webpack_loader'` to your `INSTALLED_APPS` list like so:
+```
+   ...
+   'webpack_loader'
+]
+```
+At the bottom of the file add:
+```
+STATICFILES_DIRS = (
+    os.path.join(BASE_DIR, 'assets'),
+)
+
+
+WEBPACK_LOADER = {
+    'DEFAULT': {
+        'BUNDLE_DIR_NAME': 'bundles/',
+        'STATS_FILE': os.path.join(BASE_DIR, 'webpack-stats.json'),
+    }
+}
+```
+Here, we are adding the `assets` folder we created earlier as one of directories Django should check for static files. We are also initializing  `webpack_loader` settings, which will direct the loader to the directory of the assets.
+
+Now go to the `index.html` file we create earlier and modify it so that it appears as follows:
+```
+{% load render_bundle from webpack_loader %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Django Vue</title>
+</head>
+<body>
+    <div id="app">
+        <demo></demo>
+    </div>
+    {% render_bundle 'main' %}
+</body>
+</html>
+```
+`{% load render_bundle from webpack_loader %}` loads the loader into the template. `<div id="app">` is where the Vue.js app will be initialized. `<demo></demo>` is where our Demo.vue component will be loaded. Finally, `{% render_bundle 'main' %}` will load the build output of webpack into our template.
+
+Now that we have integrated Vue.js with Django, we need to finalize the configurations for webpack. Start by creating `webpack.config.js` in the root of your project directory. Paste the following snippet into that file:
+```
+var path = require('path');
+var webpack = require('webpack');
+
+module.exports = {
+    context: __dirname,
+    entry: './assets/js/index',
+    output: {
+        path: path.resolve('./assets/bundles/'),
+        filename: 'app.js'
+    },
+
+    module: {
+        loaders: [
+            {
+                test: /\.js$/,
+                exclude: /node_modules/,
+                loader: 'babel-loader',
+            },
+            {
+                test: /\.vue$/,
+                loader: 'vue-loader'
+            }
+        ],
+    },
+    resolve: {
+        alias: {vue: 'vue/dist/vue.js'}
+    },
+
+};
 ```
