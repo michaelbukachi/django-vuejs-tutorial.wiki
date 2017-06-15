@@ -43,7 +43,7 @@ After running the migrate command, this should be your new directory structure:
 ```
 Now, launch the development server with:
 ```
-$ python manage.py runserver
+python manage.py runserver
 ```
 You should see the following output if Django and the database are setup correctly:
 ```
@@ -283,3 +283,69 @@ module.exports = {
 
 };
 ```
+Let's breakdown this configuration file.
+```
+entry: './assets/js/index',
+output: {
+    path: path.resolve('./assets/bundles/'),
+    filename: 'app.js'
+},
+```
+Here, we've set the entry point and also set filename and directory for the output of the webpack build.
+```
+module: {
+        loaders: [
+            {
+                test: /\.js$/,
+                exclude: /node_modules/,
+                loader: 'babel-loader',
+            },
+            {
+                test: /\.vue$/,
+                loader: 'vue-loader'
+            }
+        ],
+    },
+```
+Here, we configuring the loaders to be used by webpack. The extensions of the files are checked and the appropriate loaders are used. 
+```
+resolve: {
+    alias: {vue: 'vue/dist/vue.js'}
+},
+```
+This ensures that you can use templates in your code. Without this, you'll most likely end up with a blank section wherever you want to render your components.
+
+Now we create `.babelrc` in your root directory and paste the following in it:
+```
+{
+  "presets": ["es2015", "stage-0"],
+  "plugins": ["transform-runtime"]
+}
+```
+Since Vue.js uses es6 JavaScript syntax, babel needs to convert that syntax to common JavaScript so that it is compatible with most browsers.
+
+Now we need our assets into one file build file. Just run `./node_modules/.bin/webpack` from the root directory. You should see an output similar to this:
+```
+Hash: 8a52877a28f5b5644054
+Version: webpack 2.6.1
+Time: 14891ms
+ Asset    Size  Chunks                    Chunk Names
+app.js  608 kB       0  [emitted]  [big]  main
+   [0] ./~/bootstrap-sass/assets/javascripts/bootstrap.js 69.7 kB {0} [built]
+   [1] ./~/jquery/dist/jquery.js 268 kB {0} [built]
+   [3] ./~/vue/dist/vue.js 255 kB {0} [built]
+   [4] ./assets/js/index.js 708 bytes {0} [built]
+   [7] ./~/css-loader/lib/css-base.js 1.51 kB {0} [built]
+   [8] ./~/style-loader/addStyles.js 6.91 kB {0} [built]
+  [11] (webpack)/buildin/global.js 509 bytes {0} [built]
+    + 5 hidden modules
+```
+This tells us that webpack manage to build your assets successfully. Now, launch the development server with:
+```
+python manage.py runserver
+```
+And point your browser http://127.0.0.1:8000 and you should see “This is just a demo.”
+
+If you see this message, you have successfully integrated **Django** with **Vue.js**. This is just a simple demo. You can do a lot more and make complex web applications.
+
+Feel free to raise any issues or ask questions if you need further elaboration. 
