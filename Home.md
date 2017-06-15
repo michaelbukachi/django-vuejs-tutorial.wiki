@@ -3,38 +3,19 @@ This tutorial answers the question, _"How do I integrate Vue.js with Django?"_ S
 
 **Vue.js** is progressive framework for building user interfaces. If you are not familiar with it, you can read about it [here](https://vuejs.org/v2/guide/).
 
-Now that you are familiar with both Django and Vue.js, we can begin. For this tutorial we will be building a responsive web application for managing inventory. Django will be used for the backend while Vue.js will be used as the frontend which will be making REST calls to the backend.
+Now that you are familiar with both Django and Vue.js, we can begin. This tutorial builds upon the REST application from [here](http://www.django-rest-framework.org/tutorial/1-serialization/). If you haven't setup Django application as per the guide, I would suggest that you do that before proceeding.
 
 ## Tutorial requirements
-You should have some Python experience and know basic Unix bash commands (Sorry windows guys:)). However, this tutorial can easily adapted to a windows machine as long as you are familiar with the windows command line. We will be using `djanog` as well as `djangorestframework` which will aid with the REST  calls.
-
-## virtualenv
-It’s common practice to use a [virtualenv](http://www.virtualenv.org/en/latest/) (virtual environment) for your Python projects in order to create self-contained development environments (also called “sandboxes”). The goal of virtualenv is to prevent different versions of libraries/packages from messing with each other.
-In order to install virtualenv simply run the follow command:
-
-`$ pip install virtualenv`
-
-You can verify that it is installed properly with:
+Before we proceed we need to install a couple of dependencies. We'll begin with the one required by Django, so run this command in your terminal:
 ```
-$ virtualenv --version
-15.0.3
+pip install django-webpack-loader
 ```
+Now we'll initialize our javascript dependencies. Run this in the root of your Django project:
+```
+npm init
+```
+This creates the 'package.json' file which will hold all our javascript dependencies.
 
-## Django Install
-First we setup our development environment:
-```
-$ mkdir django_vuejs
-$ cd django_vuejs
-$ virtualenv env
-$ source env/bin/activate
-```
-You should see `(env)` before your prompt, `(env)$`, indicating that you’re running within the ‘env’ virtualenv.
-
-To exit the virtualenv, type the following command:
-
-```
-$ deactivate
-```
 Then reactivate when you’re ready to work again.
 
 To install Django (in the virtual environment) run the following:
