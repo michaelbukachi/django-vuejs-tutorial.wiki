@@ -5,17 +5,66 @@ This tutorial answers the question, _"How do I integrate Vue.js with Django?"_ S
 
 Now that you are familiar with both Django and Vue.js, we can begin. This tutorial builds upon the REST application from [here](http://www.django-rest-framework.org/tutorial/1-serialization/). If you haven't setup Django application as per the guide, I would suggest that you do that before proceeding.
 
-## Tutorial requirements
+## Setup
 Before we proceed we need to install a couple of dependencies. We'll begin with the one required by Django, so run this command in your terminal:
 ```
 pip install django-webpack-loader
 ```
-Now we'll initialize our javascript dependencies. Run this in the root of your Django project:
+Now we'll initialize our JavaScript dependencies. Run this in the root of your Django project:
 ```
 npm init
 ```
-This creates the 'package.json' file which will hold all our javascript dependencies.
+Follow the prompts, entering the appropriate values. This will create a 'package.json' file which will hold all our JavaScript dependencies.
 
+To add the dependencies, run:
+```
+npm install --save-dev axios bootstrap-sass gulp jquery node-sass sass-loader vue webpack babel-core babel-plugin-transform-runtime babel-preset-es2015 babel-preset-stage-0 babel-runtime css-loader style-loader vue-loader vue-html-loader vue-hot-reload-api
+```
+This will create a `node_modules` folder in the root of Django project. You can also check the `package.json` and you should see something close to this:
+```
+{
+  "name": "my_django_vue",
+  "version": "1.0.0",
+  "description": "An app to integrate Django and Vue.js",
+  "private": true,
+  "scripts": {
+    "prod": "gulp --production",
+    "dev": "gulp watch",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "python",
+    "javascript",
+    "webpack",
+    "django"
+  ],
+  "author": "michael bukachi",
+  "license": "ISC",
+  "devDependencies": {
+    "axios": "^0.16.2",
+    "bootstrap-sass": "^3.3.7",
+    "gulp": "^3.9.1",
+    "jquery": "^3.1.0",
+    "lodash": "^4.16.2",
+    "node-sass": "^4.5.3",
+    "sass-loader": "^6.0.5",
+    "vue": "^2.0.1",
+    "webpack": "^2.6.1",
+    "babel-core": "^6.1.2",
+    "babel-loader": "^6.1.0",
+    "babel-plugin-transform-runtime": "^6.1.2",
+    "babel-preset-es2015": "^6.1.2",
+    "babel-preset-stage-0": "^6.1.2",
+    "babel-runtime": "^5.8.0",
+    "css-loader": "^0.23.0",
+    "style-loader": "^0.13.0",
+    "vue-loader": "^7.3.0",
+    "vue-html-loader": "^1.0.0",
+    "vue-hot-reload-api": "^1.2.0"
+  }
+}
+
+```
 Then reactivate when you’re ready to work again.
 
 To install Django (in the virtual environment) run the following:
