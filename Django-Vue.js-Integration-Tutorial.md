@@ -217,6 +217,8 @@ Now we need to integrate the Vue.js app with Django. Go to the `settings.py` and
    'webpack_loader'
 ]
 ```
+Also, in the `TEMPLATES` variable, replace `DIRS: [],` with `DIRS: [os.path.join(BASE_DIR, 'myapp/templates')],`
+
 At the bottom of the file add:
 ```
 STATICFILES_DIRS = (
