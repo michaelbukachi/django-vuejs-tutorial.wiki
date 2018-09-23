@@ -158,7 +158,7 @@ This will create a `node_modules` folder in the root of Django project. You can 
 ```
 Now create the folders `assets/js/components`. If you running a unix based OS, you can do so by running:
 ```
-mkdir -p assets/js/componets
+mkdir -p assets/js/components
 ```
 In the `js` folder, create a new JavaScript file called `index.js` and paste the following snippet:
 ```
