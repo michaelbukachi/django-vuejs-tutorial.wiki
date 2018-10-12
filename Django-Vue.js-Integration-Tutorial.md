@@ -359,5 +359,7 @@ If you see this message, you have successfully integrated **Django** with **Vue.
 
 Feel free to raise any issues or ask questions if you need further elaboration. 
 
+If you want to learn how to build an uptime and incident status page with Django and VueJS, then check out [this](https://courses.djangowaves.com/?wpam_id=4) comprehensive course. It includes web sockets, celery, authentication and a lot more!
+
 ## References
 http://owaislone.org/blog/webpack-plus-reactjs-and-django/
