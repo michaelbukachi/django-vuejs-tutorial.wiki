@@ -112,7 +112,7 @@ Follow the prompts, entering the appropriate values. This will create a 'package
 
 To add the dependencies, run:
 ```
-npm install --save-dev axios bootstrap-sass jquery node-sass sass-loader vue webpack babel-core babel-plugin-transform-runtime babel-preset-es2015 babel-preset-stage-0 babel-runtime css-loader style-loader vue-loader vue-html-loader vue-hot-reload-api
+npm install --save-dev axios bootstrap-sass jquery node-sass sass-loader vue webpack webpack-cli  @babel/core @babel/plugin-transform-runtime @babel/preset-env @babel/runtime babel-loader babel-preset-es2015 babel-preset-stage-0 css-loader style-loader vue-loader vue-hot-reload-api vue-template-compiler
 ```
 This will create a `node_modules` folder in the root of Django project. You can also check the `package.json` and you should see something close to this:
 ```
@@ -133,25 +133,28 @@ This will create a `node_modules` folder in the root of Django project. You can 
   "author": "michael bukachi",
   "license": "ISC",
   "devDependencies": {
+    "@babel/core": "^7.3.4",
+    "@babel/plugin-transform-runtime": "^7.3.4",
+    "@babel/preset-env": "^7.3.4",
+    "@babel/runtime": "^7.3.4",
     "axios": "^0.16.2",
-    "bootstrap-sass": "^3.3.7",
-    "jquery": "^3.1.0",
-    "lodash": "^4.16.2",
-    "node-sass": "^4.5.3",
-    "sass-loader": "^6.0.5",
-    "vue": "^2.0.1",
-    "webpack": "^2.6.1",
-    "babel-core": "^6.1.2",
-    "babel-loader": "^6.1.0",
-    "babel-plugin-transform-runtime": "^6.1.2",
-    "babel-preset-es2015": "^6.1.2",
-    "babel-preset-stage-0": "^6.1.2",
-    "babel-runtime": "^5.8.0",
+    "babel-loader": "^8.0.5",
+    "babel-preset-es2015": "^6.24.1",
+    "babel-preset-stage-0": "^6.24.1",
+    "bootstrap-sass": "^3.4.1",
     "css-loader": "^0.23.0",
+    "jquery": "^3.1.0",
+    "lodash": "^4.17.11",
+    "node-sass": "^4.11.0",
+    "sass-loader": "^6.0.5",
     "style-loader": "^0.13.0",
-    "vue-loader": "^7.3.0",
-    "vue-html-loader": "^1.0.0",
-    "vue-hot-reload-api": "^1.2.0"
+    "vue": "^2.6.8",
+    "vue-hot-reload-api": "^1.2.0",
+    "vue-loader": "^15.7.0",
+    "vue-template-compiler": "^2.6.8",
+    "webpack": "^4.29.6",
+    "webpack-bundle-tracker": "^0.4.2-beta",
+    "webpack-cli": "^3.2.3"
   }
 }
 
@@ -255,9 +258,10 @@ Now go to the `index.html` file we create earlier and modify it so that it appea
 
 Now that we have integrated Vue.js with Django, we need to finalize the configurations for webpack. Start by creating `webpack.config.js` in the root of your project directory. Paste the following snippet into that file:
 ```
-var path = require('path');
-var webpack = require('webpack');
-var BundleTracker = require('webpack-bundle-tracker');
+const path = require('path');
+const webpack = require('webpack');
+const BundleTracker = require('webpack-bundle-tracker');
+const VueLoaderPlugin = require('vue-loader/lib/plugin');
 
 module.exports = {
     context: __dirname,
@@ -269,10 +273,11 @@ module.exports = {
 
     plugins: [
         new BundleTracker({filename: './webpack-stats.json'}),
+        new VueLoaderPlugin(),
     ],
 
     module: {
-        loaders: [
+        rules:  [
             {
                 test: /\.js$/,
                 exclude: /node_modules/,
@@ -289,6 +294,7 @@ module.exports = {
     },
 
 };
+
 ```
 Let's breakdown this configuration file.
 ```
@@ -301,7 +307,7 @@ output: {
 Here, we've set the entry point and also set filename and directory for the output of the webpack build.
 ```
 module: {
-        loaders: [
+        rules:  [
             {
                 test: /\.js$/,
                 exclude: /node_modules/,
@@ -312,7 +318,8 @@ module: {
                 loader: 'vue-loader'
             }
         ],
-    },
+    }
+}
 ```
 Here, we configuring the loaders to be used by webpack. The extensions of the files are checked and the appropriate loaders are used. 
 ```
@@ -325,27 +332,30 @@ This ensures that you can use templates in your code. Without this, you'll most 
 Now we create `.babelrc` in your root directory and paste the following in it:
 ```
 {
-  "presets": ["es2015", "stage-0"],
-  "plugins": ["transform-runtime"]
+  "presets": [
+    "@babel/env"
+  ],
+  "plugins": [
+    "@babel/transform-runtime"
+  ]
 }
 ```
 Since Vue.js uses es6 JavaScript syntax, babel needs to convert that syntax to common JavaScript so that it is compatible with most browsers.
 
 Now we need our assets into one file build file. Just run `./node_modules/.bin/webpack` from the root directory. You should see an output similar to this:
 ```
-Hash: 8a52877a28f5b5644054
-Version: webpack 2.6.1
-Time: 14891ms
- Asset    Size  Chunks                    Chunk Names
-app.js  608 kB       0  [emitted]  [big]  main
-   [0] ./~/bootstrap-sass/assets/javascripts/bootstrap.js 69.7 kB {0} [built]
-   [1] ./~/jquery/dist/jquery.js 268 kB {0} [built]
-   [3] ./~/vue/dist/vue.js 255 kB {0} [built]
-   [4] ./assets/js/index.js 708 bytes {0} [built]
-   [7] ./~/css-loader/lib/css-base.js 1.51 kB {0} [built]
-   [8] ./~/style-loader/addStyles.js 6.91 kB {0} [built]
-  [11] (webpack)/buildin/global.js 509 bytes {0} [built]
-    + 5 hidden modules
+Hash: 6edac5f580eef23e229e
+Version: webpack 4.29.6
+Time: 1572ms
+Built at: 03/06/2019 6:53:18 PM
+ Asset     Size  Chunks             Chunk Names
+app.js  244 KiB       0  [emitted]  main
+Entrypoint main = app.js
+[2] (webpack)/buildin/global.js 472 bytes {0} [built]
+[3] ./assets/js/components/Demo.vue?vue&type=template&id=c6620ff8& + 1 modules 589 bytes {0} [built]
+    |    2 modules
+[7] ./assets/js/index.js 478 bytes {0} [built]
+    + 10 hidden modules
 ```
 This tells us that webpack manage to build your assets successfully. Now, launch the development server with:
 ```
