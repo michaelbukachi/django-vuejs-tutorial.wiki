@@ -189,6 +189,7 @@ const app = new Vue({
 
 import Demo from "./components/Demo.vue";
 
+window.Vue = Vue;
 const app = new Vue({
     el: '#app',
     components: {
@@ -196,7 +197,7 @@ const app = new Vue({
     }
 });
 ```
-Loads a Vue component (which are yet to create) and integrates into our application.
+Loads a Vue component (which we are yet to create) and integrates into our application.
 
 Now create a file called `Demo.vue` in the `components directory. Past the following in that file:
 ```
