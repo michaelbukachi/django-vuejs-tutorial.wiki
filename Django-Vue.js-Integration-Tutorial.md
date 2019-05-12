@@ -167,10 +167,11 @@ In the `js` folder, create a new JavaScript file called `index.js` and paste the
 ```
 window.$ = window.jQuery = require('jquery');
 require('bootstrap-sass');
-import Vue from 'vue';
 
+import Vue from 'vue';
 import Demo from "./components/Demo.vue";
 
+window.Vue = Vue;
 const app = new Vue({
     el: '#app',
     components: {
