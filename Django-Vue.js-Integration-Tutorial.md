@@ -1,7 +1,7 @@
 ## Introduction
 This tutorial answers the question, _"How do I integrate Vue.js with Django?"_ Since you are reading this tutorial, I hope you know that **Django** is a Python web framework built for rapid web development. If not, and you probably think that we are talking about the movie :), then I would suggest reading about it [here](https://www.djangoproject.com/) before proceeding with this tutorial.
 
-**Vue.js** is progressive framework for building user interfaces. If you are not familiar with it, you can read about it [here](https://vuejs.org/v2/guide/).
+**Vue.js** is a progressive framework for building user interfaces. If you are not familiar with it, you can read about it [here](https://vuejs.org/v2/guide/).
 
 Now that you are familiar with both Django and Vue.js, we can begin. 
 
